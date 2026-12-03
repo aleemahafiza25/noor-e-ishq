@@ -1,0 +1,210 @@
+.bless-couple {
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+  text-align: center;
+  color: #f3e6b8;
+  scroll-snap-align: start;
+  background: transparent;
+}
+
+.bless-icon {
+  font-size: 36px;
+  color: #e8c766;
+  animation: floaty 3s ease-in-out infinite;
+}
+
+.bless-heading {
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: #d4af37;
+}
+
+.bless-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #d4af37;
+}
+
+.bless-divider span:first-child,
+.bless-divider span:last-child {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37);
+}
+
+.bless-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.bless-divider span:nth-child(2) {
+  font-size: 16px;
+}
+
+.bless-message {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.3;
+  color: #f3e6b8;
+}
+
+.bless-submessage {
+  margin-top: 16px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-style: italic;
+  color: rgba(243, 230, 184, 0.75);
+}
+
+.bless-button {
+  margin-top: 24px;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #e8c766, #b8902a);
+  color: #06101f;
+  font-family: "Cinzel", serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 200ms ease;
+}
+
+.bless-button:active {
+  transform: scale(0.95);
+}
+
+.bless-thank-you {
+  height: 20px;
+  margin-top: 12px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #e8c766;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 600px) {
+  .bless-couple {
+    padding: 20px 0;
+  }
+
+  .bless-message {
+    font-size: 18px;
+  }
+
+  .bless-submessage {
+    font-size: 15px;
+  }
+}
+
+.bless-thank-you {
+  height: 20px;
+  margin-top: 12px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #e8c766;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.bless-thank-you.show {
+  opacity: 1;
+}
+
+.bless-particle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bless-particle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #e8c766;
+  box-shadow: 0 0 12px rgba(232, 199, 102, 1);
+  animation: blessBurst 1.8s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+
+.bless-particle:nth-child(3n) {
+  width: 5px;
+  height: 5px;
+  background: #fff1b8;
+}
+
+.bless-particle:nth-child(3n + 1) {
+  border-radius: 50%;
+}
+
+@keyframes blessBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(cos(var(--angle)) * var(--distance)),
+        calc(sin(var(--angle)) * var(--distance))
+      )
+      rotate(360deg)
+      scale(0.2);
+  }
+}
+
+.bless-particle:nth-child(3n) {
+  width: 6px;
+  height: 6px;
+  background: #fff1b8;
+}
+
+.bless-particle:nth-child(3n + 1) {
+  border-radius: 50%;
+}
+
+.add-calendar-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 24px;
+  border: 1px solid #d4af37;
+  border-radius: 999px;
+  color: #e8c766;
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-decoration: none;
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.add-calendar-button:active {
+  transform: scale(0.95);
+}

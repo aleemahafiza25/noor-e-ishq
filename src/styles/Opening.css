@@ -1,0 +1,202 @@
+
+.opening {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #06101f;
+}
+
+.opening-video,
+.opening-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.opening-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    to bottom,
+    rgba(3, 9, 20, 0.12),
+    rgba(3, 9, 20, 0.48)
+  );
+}
+
+.opening-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+  padding: 24px;
+}
+
+.opening-subtitle {
+  color: #e8c766;
+  font-family: "Cinzel", serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+
+.open-button {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid #e8c766;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #f9e5a3 0%,
+      #c99b43 35%,
+      #8c6224 70%,
+      #4c3215 100%
+    );
+  color: #3b2810;
+  cursor: pointer;
+  box-shadow:
+    0 0 15px rgba(232, 199, 102, 0.65),
+    0 0 40px rgba(232, 199, 102, 0.3),
+    inset 0 2px 5px rgba(255, 244, 190, 0.8),
+    inset 0 -5px 10px rgba(50, 25, 5, 0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Inner engraved coin border */
+.open-button::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(75, 46, 12, 0.8);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 225, 150, 0.35),
+    0 0 0 2px rgba(255, 230, 160, 0.4);
+}
+
+/* Outer decorative ring */
+.open-button::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(232, 199, 102, 0.75);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(232, 199, 102, 0.25);
+}
+
+.open-button:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 25px rgba(232, 199, 102, 0.85),
+    0 0 55px rgba(232, 199, 102, 0.45),
+    inset 0 2px 5px rgba(255, 244, 190, 0.8),
+    inset 0 -5px 10px rgba(50, 25, 5, 0.5);
+}
+
+.open-button-inner {
+  position: relative;
+  z-index: 1;
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+.open-button:disabled {
+  cursor: default;
+}
+
+
+.open-button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.opening-footer {
+  color: #e8c766;
+  font-family: "Cinzel", serif;
+  font-size: 14px;
+  letter-spacing: 5px;
+}
+
+@media (max-width: 600px) {
+  .opening {
+    min-height: 100svh;
+    height: 100svh;
+  }
+
+  .opening-content {
+    gap: 22px;
+  }
+
+  .opening-subtitle {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  .open-button {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+
+/* 3D coin rocking animation */
+.open-button {
+  animation: coinSpin 3.6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes coinSpin {
+  0%, 100% {
+    transform: perspective(600px) rotateY(-28deg);
+  }
+
+  50% {
+    transform: perspective(600px) rotateY(28deg);
+  }
+}
+
+/* Pulsating golden glow */
+@keyframes coinGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 14px rgba(232, 199, 102, 0.5));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 34px rgba(255, 225, 130, 0.95));
+  }
+}
+
+/* Expanding golden rings */
+@keyframes coinRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.open-button {
+  animation:
+    coinSpin 3.6s ease-in-out infinite,
+    coinGlow 2.4s ease-in-out infinite;
+}

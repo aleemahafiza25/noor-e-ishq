@@ -1,0 +1,188 @@
+
+.invitation-experience {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #06101f;
+}
+
+/* Background remains stationary */
+.invitation-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+background: url('../assets/bg.png') center center / cover no-repeat;
+}
+
+/* Original reference's inset scroll area */
+.invitation-scroll-area {
+  position: absolute;
+  top: 9%;
+  bottom: 9%;
+  left: 10%;
+  right: 10%;
+  z-index: 2;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scroll-snap-type: y proximity;
+  overscroll-behavior: contain;
+
+  scrollbar-width: none;
+  opacity: 0;
+pointer-events: none;
+transition: opacity 1500ms ease;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+.invitation-scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .invitation-scroll-area {
+    left: 10%;
+    right: 10%;
+  }
+}
+
+
+
+.invitation-scroll-area.invitation-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.opening-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 1400ms ease,
+    visibility 0s linear 1400ms;
+}
+
+.opening-layer.opening-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+
+
+/* Right-side section navigation */
+.section-indicators {
+  position: fixed;
+  right: 6.4%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1000ms ease;
+}
+
+.section-indicators.indicators-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Individual indicator bars */
+.section-indicator {
+  width: 4px;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.4);
+  cursor: pointer;
+  transition:
+    height 500ms ease,
+    opacity 500ms ease,
+    background 500ms ease;
+  opacity: 0.5;
+}
+
+.section-indicator.active {
+  height: 20px;
+  opacity: 1;
+  background: #d4af37;
+}
+
+@media (max-width: 600px) {
+  .section-indicators {
+    right: 5%;
+    gap: 7px;
+  }
+}
+
+
+/* Scroll down indicator */
+.scroll-down-indicator {
+  position: fixed;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1000ms ease;
+}
+
+.scroll-down-indicator.scroll-down-visible {
+  opacity: 1;
+}
+
+.scroll-down-indicator p {
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  color: #e8c766;
+  text-shadow: 0 0 12px rgba(232, 199, 102, 0.9);
+}
+
+.scroll-down-indicator span {
+  font-size: 20px;
+  color: #e8c766;
+  animation: scrollArrow 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollArrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}

@@ -1,0 +1,36 @@
+
+@keyframes revealFromAbove {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Hidden until the element enters the screen */
+.reveal {
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+/* Start animation when visible */
+.reveal.is-visible {
+  animation: revealFromAbove 1.2s ease-out both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,166 @@
+
+.save-date {
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+  text-align: center;
+  background: transparent;
+  scroll-snap-align: start;
+  color: #f3e6b8;
+}
+
+.save-date-main {
+  width: 100%;
+}
+
+.save-date-heading {
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  color: #d4af37;
+}
+
+.save-date-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #d4af37;
+}
+
+.save-date-divider span:first-child,
+.save-date-divider span:last-child {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37);
+}
+
+.save-date-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.save-date-divider span:nth-child(2) {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+}
+
+.save-date-details {
+  font-family: "Cinzel", serif;
+}
+
+.save-date-weekday {
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  color: #d4af37;
+}
+
+.save-date-number {
+  margin-top: 4px;
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 1;
+  background: linear-gradient(
+    110deg,
+    #b8902a 20%,
+    #fff1b8 38%,
+    #e8c766 50%,
+    #b8902a 70%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: goldShine 6s linear infinite;
+}
+
+.save-date-month {
+  margin-top: 8px;
+  font-size: 18px;
+  letter-spacing: 0.3em;
+  color: #f3e6b8;
+}
+
+.save-date-time {
+  margin-top: 12px;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: #d4af37;
+}
+
+.countdown-reveal {
+  width: 100%;
+}
+
+.save-date-countdown {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.countdown-box {
+  min-width: 0;
+  padding: 9px 3px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 12px;
+  background: rgba(6, 16, 31, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.countdown-value {
+  font-family: "Cinzel", serif;
+  font-size: 18px;
+  color: #e8c766;
+}
+
+.countdown-label {
+  margin-top: 3px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(243, 230, 184, 0.7);
+}
+
+@media (max-width: 600px) {
+  .save-date {
+    padding: 20px 0;
+  }
+
+  .save-date-number {
+    font-size: 64px;
+  }
+
+  .save-date-month {
+    font-size: 15px;
+  }
+
+  .save-date-time {
+    font-size: 12px;
+  }
+
+  .save-date-countdown {
+    gap: 6px;
+    margin-top: 24px;
+  }
+
+  .countdown-box {
+    padding: 8px 2px;
+  }
+
+  .countdown-value {
+    font-size: 16px;
+  }
+
+  .countdown-label {
+    font-size: 9px;
+  }
+}
