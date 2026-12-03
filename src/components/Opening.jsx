@@ -4,17 +4,19 @@ import doorPoster from '../assets/door-poster2.png';
 import doorVideo from '../assets/door-intro2.mp4';
 import '../styles/Opening.css';
 
-function Opening({ onOpen }) {
+function Opening({ onOpen, onStartMusic }) {
   const videoRef = useRef(null);
   const [isOpening, setIsOpening] = useState(false);
 
-  const handleOpen = async () => {
-    if (isOpening) return;
+const handleOpen = async () => {
+  if (isOpening) return;
 
-    setIsOpening(true);
+  setIsOpening(true);
 
-    try {
-      await videoRef.current?.play();
+  onStartMusic?.();
+
+  try {
+    await videoRef.current?.play();
     } catch (error) {
       console.error('Video playback failed:', error);
       setIsOpening(false);

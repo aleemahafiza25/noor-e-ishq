@@ -1,5 +1,6 @@
-import BackgroundShimmer from './BackgroundShimmer';
 import { useRef, useState } from 'react';
+import song from '../assets/song.mp3';
+import BackgroundShimmer from './BackgroundShimmer';
 import Opening from './Opening';
 import CoupleIntro from '../sections/CoupleIntro';
 import MercySection from '../sections/MercySection';
@@ -24,6 +25,37 @@ const sections = [
   RSVP,
   BlessCouple,
 ];
+
+const audioRef = useRef(null);
+const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+
+const handleStartMusic = async () => {
+  try {
+    if (audioRef.current) {
+      audioRef.current.volume = 0.35;
+      await audioRef.current.play();
+      setIsMusicPlaying(true);
+    }
+  } catch (error) {
+    console.error('Music playback failed:', error);
+  }
+};
+
+const toggleMusic = async () => {
+  if (!audioRef.current) return;
+
+  if (audioRef.current.paused) {
+    try {
+      await audioRef.current.play();
+      setIsMusicPlaying(true);
+    } catch (error) {
+      console.error('Music playback failed:', error);
+    }
+  } else {
+    audioRef.current.pause();
+    setIsMusicPlaying(false);
+  }
+};
 
   const handleScroll = () => {
     const area = scrollAreaRef.current;
@@ -50,7 +82,12 @@ const sections = [
 
   return (
     <main className="invitation-experience">
-
+<audio
+  ref={audioRef}
+  src={song}
+  loop
+  preload="auto"
+/>
       <div className="invitation-background"></div>
       <BackgroundShimmer active={isOpened} />
 
@@ -104,8 +141,21 @@ const sections = [
           isOpened ? 'opening-hidden' : ''
         }`}
       >
-        <Opening onOpen={() => setIsOpened(true)} />
+        <Opening
+  onOpen={() => setIsOpened(true)}
+  onStartMusic={handleStartMusic}
+/>
       </div>
+
+{isOpened && (
+  <button
+    className={`music-toggle ${isMusicPlaying ? 'playing' : ''}`}
+    onClick={toggleMusic}
+    aria-label={isMusicPlaying ? 'Pause music' : 'Play music'}
+  >
+    {isMusicPlaying ? '♫' : '♪'}
+  </button>
+)}
 
     </main>
   );

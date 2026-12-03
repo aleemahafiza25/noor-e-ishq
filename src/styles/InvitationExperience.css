@@ -186,3 +186,43 @@ transition: opacity 1500ms ease;
     transform: translateY(6px);
   }
 }
+
+/* Floating background music control */
+.music-toggle {
+  position: fixed;
+  right: 5%;
+  bottom: 5%;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(232, 199, 102, 0.8);
+  border-radius: 50%;
+  background: rgba(6, 16, 31, 0.85);
+  color: #e8c766;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.music-toggle.playing {
+  animation: musicPulse 2s ease-in-out infinite;
+}
+
+.music-toggle:active {
+  transform: scale(0.9);
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.6);
+  }
+}
